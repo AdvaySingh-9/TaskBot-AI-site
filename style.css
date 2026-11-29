@@ -1,300 +1,422 @@
-body{
-    background-color: #000;
-    text-align: center;
+:root {
+  color-scheme: dark;
+  --page: #080918;
+  --text: #f0efff;
+  --muted: #a8abc7;
+  --purple: #a995ff;
+  --blue: #82aaff;
+  --line: rgba(167, 162, 225, 0.18);
 }
-/* Hero Section */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 82% 28%, rgba(80, 48, 147, 0.13), transparent 34rem),
+    radial-gradient(ellipse at 12% 58%, rgba(37, 75, 157, 0.12), transparent 38rem),
+    var(--page);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
 .hero {
-    position: relative;
-    height: 100vh;           /* Full viewport height */
-    width: 100%;             /* Full viewport width */
-    background-color: #000;  /* Fallback background color */
-    /* Background animation using radial gradients */
-    --c: #09f;
-    background-image: 
-      radial-gradient(4px 100px at 0px 235px, var(--c), #0000),
-      radial-gradient(4px 100px at 300px 235px, var(--c), #0000),
-      radial-gradient(1.5px 1.5px at 150px 117.5px, var(--c) 100%, #0000 150%),
-      radial-gradient(4px 100px at 0px 252px, var(--c), #0000),
-      radial-gradient(4px 100px at 300px 252px, var(--c), #0000),
-      radial-gradient(1.5px 1.5px at 150px 126px, var(--c) 100%, #0000 150%),
-      radial-gradient(4px 100px at 0px 150px, var(--c), #0000),
-      radial-gradient(4px 100px at 300px 150px, var(--c), #0000),
-      radial-gradient(1.5px 1.5px at 150px 75px, var(--c) 100%, #0000 150%);
-    background-size: 
-      300px 235px, 300px 235px, 300px 235px, 
-      300px 252px, 300px 252px, 300px 252px, 
-      300px 150px, 300px 150px, 300px 150px;
-    background-position: center;
-    animation: hi 150s linear infinite, fadeIn 4s ease-in-out;
-    
-    /* Flex settings for centering content */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    overflow: hidden;
+  position: relative;
+  display: grid;
+  min-height: min(790px, 91svh);
+  place-items: center;
+  overflow: hidden;
+  padding: 5rem 1.5rem;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(83, 68, 173, 0.21), transparent 42%),
+    radial-gradient(ellipse at 53% 55%, rgba(47, 98, 171, 0.14), transparent 58%),
+    linear-gradient(180deg, rgba(8, 9, 24, 0.12), var(--page));
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 42%, rgba(84, 105, 226, 0.18), transparent 34%),
+    radial-gradient(ellipse at 72% 54%, rgba(151, 92, 231, 0.17), transparent 36%);
+  content: "";
+  opacity: 0.55;
+  pointer-events: none;
+  animation: ambient-glow 9s ease-in-out infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+}
+
+.hero-content img {
+  display: block;
+  width: clamp(130px, 19vw, 190px);
+  height: auto;
+  margin: 0 auto 1.5rem;
+  border-radius: 32px;
+  filter: drop-shadow(0 18px 56px rgba(130, 119, 255, 0.3));
+  animation: logo-float 6s ease-in-out infinite;
+}
+
+@keyframes ambient-glow {
+  from {
+    opacity: 0.35;
   }
-  
-  /* Background animation keyframes */
-  @keyframes hi {
-    0% {
-      background-position: 0px 220px, 3px 220px, 151.5px 337.5px, 25px 24px;
-    }
-    100% {
-      background-position: 0px 6800px, 3px 6800px, 151.5px 6917.5px, 25px 13632px;
-    }
+  to {
+    opacity: 0.8;
   }
-  
-  /* Fade in animation for the hero section */
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-  
-  /* Backdrop overlay (pseudo-element) */
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    height: 100vh;
-    z-index: 1;
-    background-image: radial-gradient(
-      circle at 50% 50%,
-      #0000 0,
-      #0000 2px,
-      hsl(0, 0%, 4%) 2px
-    );
-    background-size: 8px 8px;
-    --f: blur(1em) brightness(6);
-    animation: hii 10s linear infinite;
-  }
-  
-  /* Backdrop animation keyframes */
-  @keyframes hii {
-    0% {
-      backdrop-filter: var(--f) hue-rotate(0deg);
-    }
-    100% {
-      backdrop-filter: var(--f) hue-rotate(360deg);
-    }
-  }
-  
-  /* Ensure all hero children are above the animated background */
-  .hero * {
-    position: relative;
-    z-index: 2;
-  }
-  
-  /* Optional content transition classes */
-  .hidden {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  }
-  .visible {
-    opacity: 1;
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
     transform: translateY(0);
   }
-  
-  /* Hero content styling */
-  .hero-content {
-    max-width: 800px;
-    padding: 20px;
-    z-index: 2;
+  50% {
+    transform: translateY(-7px);
   }
-  
-  .hero-content h1,
-  .hero-content #slogan {
-    animation: colorChange2 4s infinite;
-  }
-  
-  
-  .hero h1 {
-    font-size: 3em;
-    margin-bottom: 20px;
-  }
-  
-  .hero p {
-    font-size: 1.2em;
-    margin-bottom: 30px;
-  }
-  
-  /* Call-to-action button */
-  .cta-button {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: blue;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    font-size: 1.1em;
-    transition: background-color 0.3s ease;
-  }
-  
-  .cta-button:hover {
-    background-color: #0067d4;
-  }
-
-p{
-    color: white;
 }
-h1{
-    animation: colorChange2 4s infinite;
-    color: #09f;
-}
-@keyframes colorChange2 {
-    0%{color: #09f;}
-    50%{color: rgb(0, 255, 0);}
-    100%{color: #09f;}
-}
-u {
-    text-decoration: none; /* Remove the default underline */
-    position: relative;    /* Create a positioning context for the pseudo-element */
-  }
-  
-  /* Create a custom underline using a pseudo-element */
-  u::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;  /* Adjust the thickness of the underline */
-    background: linear-gradient(to right, #09f, #f09); /* Your gradient colors */
-    /* Optionally, add a slight border-radius for a smoother look */
-    border-radius: 1px;
-  }
-  
 
+.hero h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(3.5rem, 10vw, 6.5rem);
+  font-weight: 750;
+  letter-spacing: -0.075em;
+  line-height: 1.08;
+}
 
-/* From Uiverse.io by SelfMadeSystem */ 
+.hero-slogan,
+.hero-tagline {
+  margin: 1.1rem 0 0;
+  color: #d3d5ec;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  letter-spacing: 0.025em;
+}
+
+.hero-tagline {
+  margin-top: 0.4rem;
+  color: var(--purple);
+  font-size: 0.95rem;
+}
+
 .container {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(#000 1px, #0000 0),
-    linear-gradient(90deg, #000, #0000, #000),
-    linear-gradient(in oklch longer hue -2deg, #a00, #a00);
-  background-size:
-    100% 2px,
-    100% 100%,
-    100% 100%;
+  width: min(100% - 3rem, 1100px);
+  margin: 0 auto;
+  padding: 1rem 0 5.5rem;
 }
 
- a {
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 7vw, 6rem);
+  align-items: start;
+}
+
+.content-card {
   position: relative;
-  display: inline-block;
-  padding: 10px 20px;
-  color: rgb(103, 103, 255);
+  padding: 2rem 0 2.2rem;
+}
+
+.content-card::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+  content: "";
+}
+
+.content-card:last-child {
+  grid-column: 1 / -1;
+  max-width: 850px;
+  padding-bottom: 0;
+}
+
+.content-card:last-child::after {
+  display: none;
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  color: var(--text);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+}
+
+u {
+  position: relative;
   text-decoration: none;
-  text-transform: uppercase;
-  font-weight: 100;
-  transition: background-color 0.3s ease;
 }
+
+u::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.2em;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  content: "";
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.app-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+  padding: 2rem 0;
+  border-block: 1px solid var(--line);
+  background: radial-gradient(ellipse at 75% 50%, rgba(83, 68, 173, 0.1), transparent 68%);
+}
+
+.app-card p {
+  max-width: 700px;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
 a:hover {
-  background-color: #0067d4;
-  color: white;
-}
-a:active {
-  background-color: black;
-  color: rgb(0, 255, 0);
+  color: #d0c4ff;
 }
 
+a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+}
 
-footer{
-    bottom: 0;
-    width: 100%;
-    background-color: #252525;
-    color: white;
-    text-align: center;
-    font-size: 1.2em;
-    padding-top: 10px;
-    padding-bottom: 10px;
+.app-card > a {
+  flex: 0 0 auto;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid rgba(169, 149, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(117, 94, 204, 0.12);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.app-card > a:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple);
+  background: rgba(117, 94, 204, 0.22);
+}
+
+.owner-section,
+.team-section {
+  margin-top: clamp(5rem, 11vw, 8rem);
+}
+
+.section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading p {
+  margin-top: 0.4rem;
+}
+
+.owner-copy {
+  max-width: 850px;
+  margin-bottom: 1.8rem;
+}
+
+.owner-copy b,
+.details b {
+  color: var(--text);
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+
+.owner-grid {
+  grid-template-columns: minmax(0, 480px);
 }
 
 .info-box {
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 15px;
-  background: linear-gradient(
-    45deg ,
-    rgb(0, 0, 255),
-    rgb(72, 33, 248),
-    rgb(178, 4, 4)
-  );
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  margin: 0 auto;
-  width: 90%;
-  max-width: 300px;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.2rem 0;
 }
 
-@media (min-width: 600px) {
-  .info-box {
-    width: 80%;
-    max-width: 400px;
-  }
-}
-
-@media (min-width: 900px) {
-  .info-box {
-    width: 70%;
-    max-width: 500px;
-  }
+.team-section .info-box {
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
 }
 
 .id-pic {
-  width: 100px;
-  height: 100px;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(169, 149, 255, 0.52);
   border-radius: 50%;
-  margin-right: 15px;
   object-fit: cover;
+  box-shadow: 0 0 28px rgba(120, 98, 204, 0.14);
+}
+
+.details {
+  min-width: 0;
 }
 
 .details h3 {
-  margin: 0 0 5px;
-  font-size: 18px;
-  color: #ffffff;
+  margin: 0 0 0.3rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .details p {
-  margin: 0;
-  font-size: 14px;
-  color: #ffffff;
-}
-.subsection {
-  margin-top: 20px;
-  padding: 10px;
-  border-radius: 10px;
-  color: rgb(255, 0, 0);
-  font-size: 18px;
-  font-weight: bold;
-  text-align: center;
-  font-size: xx-large;
-}
-.details a {
-  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
-.details a:hover {
-  color: #910f7e;
+.contact-section {
+  margin-top: clamp(5rem, 11vw, 8rem);
+  padding: 2.5rem 0 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.contact-links,
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.contact-links {
+  margin-top: 1.5rem;
+}
+
+.contact-links a,
+.footer-links a {
+  display: inline-flex;
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #b7b1eb;
+}
+
+.contact-links a:hover,
+.footer-links a:hover {
+  transform: translateY(-2px);
+  color: #d0c4ff;
+  background: rgba(130, 111, 214, 0.12);
+}
+
+.availability-note {
+  align-self: center;
+  padding: 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid var(--line);
+  background: rgba(7, 8, 20, 0.54);
+  text-align: center;
+}
+
+footer p {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
 }
 
 #footer_link {
-  position: static;
-  display: inline;
-  padding: 0;
-  color: white;
-  text-decoration: none;
-  text-transform: none;
-  font-weight: normal;
-  transition: none;
-
+  color: var(--text);
 }
 
-#footer_link:hover{
-  background-color: transparent
+#footer_link:hover {
+  color: var(--purple);
+}
+
+.js .hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.js .hidden.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 2rem, 560px);
+  }
+
+  .overview-grid,
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card:last-child {
+    grid-column: auto;
+  }
+
+  .app-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero {
+    min-height: 78svh;
+    padding-inline: 1rem;
+  }
+
+  .container {
+    width: min(100% - 1.25rem, 560px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
 }
