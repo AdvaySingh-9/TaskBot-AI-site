@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taskbot-ai-as.netlify.app/sitemap.xml
